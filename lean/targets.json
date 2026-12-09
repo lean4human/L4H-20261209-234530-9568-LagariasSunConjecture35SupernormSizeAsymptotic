@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234530-9568-LagariasSunConjecture35SupernormSizeAsymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n$, let $\\mathcal{P}(n)$ be the finite set of integer partitions $\\lambda$ with $|\\lambda|=n$. If $m_k(\\lambda)$ is the multiplicity of the part $k$, let $p_k$ be the $k$-th prime with $p_1=2$, and define the supernorm $\\widehat N(\\lambda)=\\prod_{k\\ge 1}p_k^{m_k(\\lambda)}$. Set $\\widehat W_{\\mathrm{size}}(n)=\\sum_{\\lambda\\in\\mathcal{P}(n)}1/\\widehat N(\\lambda)$. Prove that $\\widehat W_{\\mathrm{size}}(n)\\sim e^{\\gamma}/n$ as $n\\to\\infty$, equivalently that $n\\widehat W_{\\mathrm{size}}(n)\\to e^{\\gamma}$, where $\\gamma$ is Euler’s constant.",
+          "title": "Lagarias–Sun asymptotic for reciprocal supernorm sums over size-n partitions",
+          "value": "The statement identifies the leading constant for the reciprocal supernorm statistic on the exact size ensemble and connects the cumulative Mertens-product asymptotic with a pointwise convolution limit."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n$，令 $\\mathcal{P}(n)$ 为满足 $|\\lambda|=n$ 的整数分拆有限集。若 $m_k(\\lambda)$ 表示 $\\lambda$ 中部件 $k$ 的重数，令 $p_k$ 为第 $k$ 个素数且 $p_1=2$，并定义超范数 $\\widehat N(\\lambda)=\\prod_{k\\ge 1}p_k^{m_k(\\lambda)}$。令 $\\widehat W_{\\mathrm{size}}(n)=\\sum_{\\lambda\\in\\mathcal{P}(n)}1/\\widehat N(\\lambda)$。证明当 $n\\to\\infty$ 时，$\\widehat W_{\\mathrm{size}}(n)\\sim e^{\\gamma}/n$，等价地 $n\\widehat W_{\\mathrm{size}}(n)\\to e^{\\gamma}$，其中 $\\gamma$ 是欧拉常数。",
+          "title": "Lagarias–Sun 大小为 n 的分拆倒数超范数和渐近式",
+          "value": "该命题确定了精确大小分拆集合上的倒数超范数统计量的首项常数，并把累积的 Mertens 乘积渐近与逐点卷积极限联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jeffrey C. Lagarias",
+          "Chenyang Sun"
+        ],
+        "locator": "arXiv:2308.15303v1, §3.3, printed p. 10, Conjecture 3.5, (3.16). The size-ensemble sum is defined in §3.1, (3.1), p. 6.",
+        "path": "README.md",
+        "prior_credit": "Lagarias and Sun define the fixed-size statistic and propose its pointwise asymptotic in Conjecture 3.5. The paper establishes the cumulative leading term. TrureTuring contributors prove the full unconditional pointwise limit in D5.S3.Arith.Partitions.SupernormSizeAsymptotic.result at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+        "revision": "0314598e3b49f8e9e2a2d175d185b67e921240ce",
+        "sha256": "e793371cf1a99e47a610058346e45f2db2e39c42065dda3497f9f84d08b78318"
+      },
+      "state": "preparing",
+      "target_digest": "8ab7c7cfc1b6e68935b08a63c51b4de5f5875e3986497dcf82b567c5e42d09a6"
+    }
+  }
 }
