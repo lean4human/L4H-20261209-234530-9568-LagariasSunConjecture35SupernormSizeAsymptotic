@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n$, let $\\mathcal{P}(n)$ be the finite set of integer partitions $\\lambda$ with $|\\lambda|=n$.",
+      "id": "exact-size-ensemble",
+      "lean_fragment": "noncomputable def LagariasSunSupernormSizeAsymptotic.Wsize (n : ℕ) : ℝ :=\n  ∑ p : n.Partition, 1 / (LagariasSunSupernormSizeAsymptotic.supernorm p : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $p_k$ be the $k$-th prime with $p_1=2$",
+      "id": "prime-index",
+      "lean_fragment": "noncomputable def LagariasSunSupernormSizeAsymptotic.partPrime (k : ℕ) : ℕ :=\n  Nat.nth Nat.Prime (k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $m_k(\\lambda)$ is the multiplicity of the part $k$, let $p_k$ be the $k$-th prime with $p_1=2$, and define the supernorm $\\widehat N(\\lambda)=\\prod_{k\\ge 1}p_k^{m_k(\\lambda)}$.",
+      "id": "supernorm-with-multiplicity",
+      "lean_fragment": "noncomputable def LagariasSunSupernormSizeAsymptotic.supernorm {n : ℕ} (p : n.Partition) : ℕ :=\n  (p.parts.map LagariasSunSupernormSizeAsymptotic.partPrime).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Partitions use positive integer parts, the size ensemble contains all partitions of exactly $n$, and the empty product is $1$. The source prime indexing is $p_k$ for $k\\ge1$.",
+      "id": "positive-parts-and-empty-product",
+      "lean_fragment": "noncomputable def LagariasSunSupernormSizeAsymptotic.supernorm {n : ℕ} (p : n.Partition) : ℕ :=\n  (p.parts.map LagariasSunSupernormSizeAsymptotic.partPrime).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\widehat W_{\\mathrm{size}}(n)=\\sum_{\\lambda\\in\\mathcal{P}(n)}1/\\widehat N(\\lambda)$.",
+      "id": "reciprocal-sum",
+      "lean_fragment": "noncomputable def LagariasSunSupernormSizeAsymptotic.Wsize (n : ℕ) : ℝ :=\n  ∑ p : n.Partition, 1 / (LagariasSunSupernormSizeAsymptotic.supernorm p : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $\\widehat W_{\\mathrm{size}}(n)\\sim e^{\\gamma}/n$ as $n\\to\\infty$, equivalently that $n\\widehat W_{\\mathrm{size}}(n)\\to e^{\\gamma}$, where $\\gamma$ is Euler’s constant.",
+      "id": "pointwise-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => (n : ℝ) * LagariasSunSupernormSizeAsymptotic.Wsize n) atTop\n    (𝓝 (Real.exp Real.eulerMascheroniConstant))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0314598e3b49f8e9e2a2d175d185b67e921240ce",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the complete exact-size sum from (3.1) and the pointwise asymptotic (3.16) as a real limit along the natural numbers.",
+      "credit": "Jeffrey C. Lagarias and Chenyang Sun posed Conjecture 3.5 in arXiv:2308.15303v1. Section 2.2 credits Dawsey, Just and Schneider for the supernorm. The unconditional Lean result is due to TrureTuring contributors.",
+      "motivation": "The paper obtains a shared cumulative leading term for three partition ensembles and asks what happens at individual indices. The conjecture isolates the leading constant for the exact-size terms.",
+      "statement": "For each natural number $n$, let $\\mathcal{P}(n)$ be the finite set of integer partitions $\\lambda$ with $|\\lambda|=n$. If $m_k(\\lambda)$ is the multiplicity of the part $k$, let $p_k$ be the $k$-th prime with $p_1=2$, and define the supernorm $\\widehat N(\\lambda)=\\prod_{k\\ge 1}p_k^{m_k(\\lambda)}$. Set $\\widehat W_{\\mathrm{size}}(n)=\\sum_{\\lambda\\in\\mathcal{P}(n)}1/\\widehat N(\\lambda)$. Prove that $\\widehat W_{\\mathrm{size}}(n)\\sim e^{\\gamma}/n$ as $n\\to\\infty$, equivalently that $n\\widehat W_{\\mathrm{size}}(n)\\to e^{\\gamma}$, where $\\gamma$ is Euler’s constant.",
+      "title": "Lagarias–Sun asymptotic for reciprocal supernorm sums over size-n partitions"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化式 (3.1) 中对全部精确大小分拆的求和，并把式 (3.16) 写成自然数指标上的实数极限。",
+      "credit": "Jeffrey C. Lagarias 和 Chenyang Sun 在 arXiv:2308.15303v1 中提出猜想 3.5。论文第 2.2 节将超范数的引入归于 Dawsey、Just 和 Schneider。TrureTuring 贡献者给出无条件的 Lean 定理。",
+      "motivation": "论文证明三种分拆集合的累积倒数超范数和具有相同首项，继而询问逐点统计量的行为。猜想 3.5 给出精确大小分拆集合的首项常数。",
+      "statement": "对每个自然数 $n$，令 $\\mathcal{P}(n)$ 为满足 $|\\lambda|=n$ 的整数分拆有限集。若 $m_k(\\lambda)$ 表示 $\\lambda$ 中部件 $k$ 的重数，令 $p_k$ 为第 $k$ 个素数且 $p_1=2$，并定义超范数 $\\widehat N(\\lambda)=\\prod_{k\\ge 1}p_k^{m_k(\\lambda)}$。令 $\\widehat W_{\\mathrm{size}}(n)=\\sum_{\\lambda\\in\\mathcal{P}(n)}1/\\widehat N(\\lambda)$。证明当 $n\\to\\infty$ 时，$\\widehat W_{\\mathrm{size}}(n)\\sim e^{\\gamma}/n$，等价地 $n\\widehat W_{\\mathrm{size}}(n)\\to e^{\\gamma}$，其中 $\\gamma$ 是欧拉常数。",
+      "title": "Lagarias–Sun 大小为 n 的分拆倒数超范数和渐近式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-234530-9568-LagariasSunConjecture35SupernormSizeAsymptotic",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the sole partition is empty and has supernorm one, giving sum one. For positive parts, the prime convention starts at 2. The asymptotic ratio is evaluated at eventually positive n.",
+    "correspondence": {
+      "conclusion": "The product of n and the exact-size reciprocal supernorm sum tends to the exponential of the Euler–Mascheroni constant.",
+      "correspondence": "Multiplication by n and subsequent division by the positive exponential identify the normalized Lean limit with the paper’s asymptotic ratio tending to one.",
+      "definitions": "Sections 2.1–2.3 supply positive parts, total size, part multiplicities, one-based primes, the empty supernorm and the full Size(n) ensemble.",
+      "hypotheses": "The domain consists of natural n and all partitions of size n, with positive parts. The conjecture is unconditional, with n taken to infinity.",
+      "reviewer": "site-review-LXROxtWPBis72x-YdoTe1aBqVsgxZK9Q8j6dGT9CZ-4",
+      "scope": "The audited statement is Conjecture 3.5 for the full exact-size ensemble. The cumulative size statistic and the other ensembles have separately stated results or questions.",
+      "source_statement": "Conjecture 3.5, equation (3.16), printed page 10 of arXiv:2308.15303v1, gives the leading term for the exact-size reciprocal supernorm sum defined by (3.1)."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses its partition type, prime enumeration, finite sums, filters and real constants. The available proof imports the separately pinned TrureTuring theorem.",
+    "domains": "Sizes are natural numbers, the partitions are finite multisets of positive natural parts, supernorms are natural numbers, and the sum and limit take values in the reals.",
+    "nonvacuity": "Every n has a partition, including the empty partition at zero and the one-part partition for positive n. The sequence has an unbounded natural index and a positive proposed leading coefficient.",
+    "preparer": "site-publication-0314598e3b49f8e9e2a2d175d185b67e921240ce",
+    "reviewer": "site-review-LXROxtWPBis72x-YdoTe1aBqVsgxZK9Q8j6dGT9CZ-4",
+    "source_sha256": "e793371cf1a99e47a610058346e45f2db2e39c42065dda3497f9f84d08b78318",
+    "target_digest": "8ab7c7cfc1b6e68935b08a63c51b4de5f5875e3986497dcf82b567c5e42d09a6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeffrey C. Lagarias",
+      "Chenyang Sun"
+    ],
+    "locator": "arXiv:2308.15303v1, §3.3, printed p. 10, Conjecture 3.5, (3.16). The size-ensemble sum is defined in §3.1, (3.1), p. 6.",
+    "path": "README.md",
+    "prior_credit": "Lagarias and Sun define the fixed-size statistic and propose its pointwise asymptotic in Conjecture 3.5. The paper establishes the cumulative leading term. TrureTuring contributors prove the full unconditional pointwise limit in D5.S3.Arith.Partitions.SupernormSizeAsymptotic.result at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+    "revision": "0314598e3b49f8e9e2a2d175d185b67e921240ce",
+    "sha256": "e793371cf1a99e47a610058346e45f2db2e39c42065dda3497f9f84d08b78318"
+  },
+  "source_digest": "e793371cf1a99e47a610058346e45f2db2e39c42065dda3497f9f84d08b78318",
+  "sources": {
+    "README.md": {
+      "sha256": "e793371cf1a99e47a610058346e45f2db2e39c42065dda3497f9f84d08b78318"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped BigOperators Topology\n\n/-- The prime indexed by a positive partition part, starting with 2 at index 1. -/\nnoncomputable def LagariasSunSupernormSizeAsymptotic.partPrime (k : ℕ) : ℕ :=\n  Nat.nth Nat.Prime (k - 1)\n\n/-- The product of the primes indexed by the parts, counted with multiplicity. -/\nnoncomputable def LagariasSunSupernormSizeAsymptotic.supernorm {n : ℕ} (p : n.Partition) : ℕ :=\n  (p.parts.map LagariasSunSupernormSizeAsymptotic.partPrime).prod\n\n/-- The sum of reciprocal supernorms over all partitions of size n. -/\nnoncomputable def LagariasSunSupernormSizeAsymptotic.Wsize (n : ℕ) : ℝ :=\n  ∑ p : n.Partition, 1 / (LagariasSunSupernormSizeAsymptotic.supernorm p : ℝ)\n\n/-- Lagarias and Sun, arXiv:2308.15303v1, Conjecture 3.5. -/\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => (n : ℝ) * LagariasSunSupernormSizeAsymptotic.Wsize n) atTop\n    (𝓝 (Real.exp Real.eulerMascheroniConstant))\n",
+    "state": "preparing",
+    "target_digest": "8ab7c7cfc1b6e68935b08a63c51b4de5f5875e3986497dcf82b567c5e42d09a6"
+  },
+  "target_id": "proposition"
+}
