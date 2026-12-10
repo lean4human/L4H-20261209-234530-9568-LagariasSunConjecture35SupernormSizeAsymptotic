@@ -24,6 +24,30 @@
           "value": "该命题确定了精确大小分拆集合上的倒数超范数统计量的首项常数，并把累积的 Mertens 乘积渐近与逐点卷积极限联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the sole partition is empty and has supernorm one, giving sum one. For positive parts, the prime convention starts at 2. The asymptotic ratio is evaluated at eventually positive n.",
+        "correspondence": {
+          "conclusion": "The product of n and the exact-size reciprocal supernorm sum tends to the exponential of the Euler–Mascheroni constant.",
+          "correspondence": "Multiplication by n and subsequent division by the positive exponential identify the normalized Lean limit with the paper’s asymptotic ratio tending to one.",
+          "definitions": "Sections 2.1–2.3 supply positive parts, total size, part multiplicities, one-based primes, the empty supernorm and the full Size(n) ensemble.",
+          "hypotheses": "The domain consists of natural n and all partitions of size n, with positive parts. The conjecture is unconditional, with n taken to infinity.",
+          "reviewer": "site-review-LXROxtWPBis72x-YdoTe1aBqVsgxZK9Q8j6dGT9CZ-4",
+          "scope": "The audited statement is Conjecture 3.5 for the full exact-size ensemble. The cumulative size statistic and the other ensembles have separately stated results or questions.",
+          "source_statement": "Conjecture 3.5, equation (3.16), printed page 10 of arXiv:2308.15303v1, gives the leading term for the exact-size reciprocal supernorm sum defined by (3.1)."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses its partition type, prime enumeration, finite sums, filters and real constants. The available proof imports the separately pinned TrureTuring theorem.",
+        "domains": "Sizes are natural numbers, the partitions are finite multisets of positive natural parts, supernorms are natural numbers, and the sum and limit take values in the reals.",
+        "evidence": {
+          "audit_sha256": "b399130f7f08cf73f4e607e90ab15015ee92fa458caaea1b0d7ac719768de3b8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ff182bbadc8d511bc2d0bfa7a0f98effa1d1ff91f2c5a99c864fbd904456838f"
+        },
+        "nonvacuity": "Every n has a partition, including the empty partition at zero and the one-part partition for positive n. The sequence has an unbounded natural index and a positive proposed leading coefficient.",
+        "preparer": "site-publication-0314598e3b49f8e9e2a2d175d185b67e921240ce",
+        "reviewer": "site-review-LXROxtWPBis72x-YdoTe1aBqVsgxZK9Q8j6dGT9CZ-4",
+        "source_sha256": "e793371cf1a99e47a610058346e45f2db2e39c42065dda3497f9f84d08b78318",
+        "target_digest": "8ab7c7cfc1b6e68935b08a63c51b4de5f5875e3986497dcf82b567c5e42d09a6"
+      },
       "source": {
         "authors": [
           "Jeffrey C. Lagarias",
@@ -35,7 +59,7 @@
         "revision": "0314598e3b49f8e9e2a2d175d185b67e921240ce",
         "sha256": "e793371cf1a99e47a610058346e45f2db2e39c42065dda3497f9f84d08b78318"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8ab7c7cfc1b6e68935b08a63c51b4de5f5875e3986497dcf82b567c5e42d09a6"
     }
   }
