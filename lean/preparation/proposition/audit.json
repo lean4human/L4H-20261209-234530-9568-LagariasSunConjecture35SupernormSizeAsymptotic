@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0, the positive-part condition forces the empty multiset, which is the unique partition in the ensemble.",
+      "clause": "exact-size-ensemble",
+      "conclusion": "The Lean index of the sum represents the entire finite Size(n) ensemble from Section 2.3.",
+      "definitions": "The type n.Partition consists of multisets of positive parts whose total equals n. Its finite enumeration identifies each multiset once.",
+      "dependencies": "Mathlib supplies natural partitions, their positive parts and their finite enumeration for the BigOperators sum.",
+      "hypotheses": "Positivity of parts and exact total are intrinsic to n.Partition. No separate assumption on n is needed to form the family.",
+      "nonvacuity": "For every positive n, the singleton partition with part n belongs to the sum. The empty partition supplies the size-zero index.",
+      "quantifiers": "For each natural number n, the sum ranges over every partition of that exact n.",
+      "scope_and_credit": "The finite exact-size ensemble is defined by Lagarias and Sun in Sections 2.1 and 2.3, printed pages 4 and 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper separately sets p_0 to 1. Lean natural subtraction gives index zero at k = 0, which the partition product never calls.",
+      "clause": "prime-index",
+      "conclusion": "The first positive part gives index zero in Nat.nth and hence prime 2, preserving the paper’s one-based indexing.",
+      "definitions": "For positive k, Nat.nth Nat.Prime (k - 1) selects the kth prime in increasing order from a zero-based enumeration.",
+      "dependencies": "Mathlib’s Nat.nth on Nat.Prime enumerates primes in order and starts with prime 2 at index zero.",
+      "hypotheses": "Every input to the prime weight in the product is a positive part of a natural partition.",
+      "nonvacuity": "The partition with a single part of size one uses the weight 2, so the lower endpoint of the prime indexing contributes to the sum.",
+      "quantifiers": "The prime correspondence is used for every positive part k in every partition.",
+      "scope_and_credit": "Section 2.2, printed page 5, specifies the indexing used by Lagarias and Sun. Only indices of actual positive parts enter the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated parts contribute repeated prime factors. The empty multiset contributes the multiplicative identity 1.",
+      "clause": "supernorm-with-multiplicity",
+      "conclusion": "The natural-valued product equals the supernorm given in Section 2.2 and supplies the denominator of the real reciprocal.",
+      "definitions": "Mapping the prime function over p.parts retains multiplicities. The product groups equal parts into powers with exponent m_k.",
+      "dependencies": "The definition uses the partition parts multiset, Multiset.map, the natural product, and the positive-part prime function.",
+      "hypotheses": "The parts form a finite multiset of positive integers, so the product over positive k has finite support.",
+      "nonvacuity": "The partition with two parts of size one has supernorm 4, exhibiting the exponent two in the source product.",
+      "quantifiers": "For every n and every p of type n.Partition, each occurrence of each positive part k contributes a prime factor.",
+      "scope_and_credit": "Lagarias and Sun use the supernorm of Dawsey, Just and Schneider in Section 2.2. The target uses its partition-part product definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalized sequence is defined at zero with value zero because Wsize 0 equals 1. The asymptotic ratio uses eventually positive indices.",
+      "clause": "positive-parts-and-empty-product",
+      "conclusion": "The unique partition of zero has supernorm 1, agreeing with the convention in the frozen assumptions and the paper.",
+      "definitions": "A partition has positive parts and total n. The product of the mapped empty multiset is the natural number one.",
+      "dependencies": "Mathlib gives positivity and exact size for partition parts and uses the multiplicative identity for the empty multiset product.",
+      "hypotheses": "The positive-parts condition is enforced by n.Partition and allows one-based prime indexing everywhere the weight is evaluated.",
+      "nonvacuity": "Size zero contains its empty partition with reciprocal weight 1. For n greater than zero, the partition with single part n has positive weight.",
+      "quantifiers": "The part restriction and empty-product convention apply to all natural size indices and every partition in each index type.",
+      "scope_and_credit": "The empty partition is present in Section 2, printed page 4, and its supernorm is specified in Section 2.2, printed page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero the sum has one term, equal to one. Each fixed size has a finite index type.",
+      "clause": "reciprocal-sum",
+      "conclusion": "The result is the reciprocal supernorm sum at exact size n. The same sequence occurs in the normalized limit.",
+      "definitions": "Wsize is the finite sum of real terms 1 / (supernorm p : ℝ), matching (3.1) once the multiset product is identified.",
+      "dependencies": "The finite sum uses BigOperators, the Mathlib partition enumeration and real coercion of a natural positive supernorm.",
+      "hypotheses": "Each factor is a prime and therefore positive. The empty product is one, so all real denominators are positive.",
+      "nonvacuity": "Every index type has a partition with a strictly positive weight. Thus the definition yields a genuine statistic throughout the sequence.",
+      "quantifiers": "For every natural n, sum over all elements of n.Partition exactly once.",
+      "scope_and_credit": "Equation (3.1) in Section 3.1, printed page 6, defines this pointwise statistic for the Lagarias–Sun size ensemble.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero gives a finite prefix value in Lean. The original asymptotic expression e to the gamma over n is used only for positive n.",
+      "clause": "pointwise-limit",
+      "conclusion": "The normalized sequence tends to e to the gamma. Dividing by this positive constant yields a ratio tending to one, and the converse follows by multiplication.",
+      "definitions": "Tendsto atTop to 𝓝 encodes the natural-index limit in the reals. Real.exp Real.eulerMascheroniConstant is the paper’s e to the gamma.",
+      "dependencies": "The frozen proposition uses Mathlib filters, the real exponential, the Euler–Mascheroni constant and the stated exact-size sum.",
+      "hypotheses": "The limit is unconditional. Eventually n is positive, so dividing by e to the gamma over n is valid throughout the asymptotic range.",
+      "nonvacuity": "The natural index is unbounded, and the real exponential is positive, giving a nonzero leading coefficient for a positive sequence.",
+      "quantifiers": "For each real epsilon greater than zero, all sufficiently large natural n have absolute error below epsilon in the normalized sequence.",
+      "scope_and_credit": "Lagarias and Sun pose Conjecture 3.5 at (3.16), printed page 10. The fixed TrureTuring declaration supplies the full positive-direction limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ff182bbadc8d511bc2d0bfa7a0f98effa1d1ff91f2c5a99c864fbd904456838f",
+  "repository": "lean4human/L4H-20261209-234530-9568-LagariasSunConjecture35SupernormSizeAsymptotic",
+  "reviewer_operation": "site-review-LXROxtWPBis72x-YdoTe1aBqVsgxZK9Q8j6dGT9CZ-4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the full exact-size ensemble, prime indexing, multiplicities, empty product, reciprocal sum and pointwise asymptotic. The Lean clauses encode each item. The displayed asymptotic and the normalized limit are equivalent for eventually positive natural indices because the exponential constant is positive. This accounts for all of Conjecture 3.5 in the fixed arXiv version and its definitions in Sections 2.1–2.3 and (3.1).",
+  "source_digest": "e793371cf1a99e47a610058346e45f2db2e39c42065dda3497f9f84d08b78318",
+  "target_id": "proposition"
+}
